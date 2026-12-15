@@ -1,17 +1,21 @@
-import { Card, CardContent } from "@/components/ui/card";
-import Section from "@/components/Section";
+import { content } from "@/content";
 
 export default function About() {
+  const { about } = content;
+
   return (
-    <Section id="about" title="About Me" className="bg-muted/40">
-      <Card className="mx-auto max-w-3xl">
-        <CardContent className="text-center text-base leading-relaxed text-muted-foreground">
-          I am a freelance web developer with experience working on Shopify, WordPress, and
-          custom-coded websites. I enjoy creating websites that are not only visually appealing
-          but also functional and user-friendly. Currently, I am improving my skills in frontend
-          development and building projects to gain more practical experience.
-        </CardContent>
-      </Card>
-    </Section>
+    <section id="about" data-scene="2" className="panel panel-about">
+      <div className="panel-copy">
+        <h2 className="display panel-heading" data-scramble>
+          About me
+        </h2>
+        <p className="panel-text" data-scramble>
+          {about.text}
+        </p>
+        <a href={about.learnMore.href} target="_blank" rel="noopener noreferrer" className="label link">
+          &gt; {about.learnMore.label}
+        </a>
+      </div>
+    </section>
   );
 }

@@ -1,62 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
-import { MenuIcon } from "lucide-react";
-import { navLinks } from "@/data/content";
-import { cn } from "@/lib/utils";
-import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { useEffect, useRef, useState } from "react";
+import { content } from "@/content";
+import { sections } from "@/sections";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    menuRef.current?.querySelector("a")?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="#" className="text-lg font-semibold tracking-tight">
-          Nabeel Sheikh
-        </Link>
-
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={cn(buttonVariants({ variant: "ghost" }))}>
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger
-            render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" />}
+    <>
+      <header className="site-header label">
+        <a href="#hero">{content.name}</a>
+        <nav aria-label="Primary">
+          <a href="#contact">Let&apos;s talk ↗</a>
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen(true)}
+            className="uppercase"
           >
-            <MenuIcon />
-          </SheetTrigger>
-          <SheetContent side="right">
-            <SheetHeader>
-              <SheetTitle>Nabeel Sheikh</SheetTitle>
-            </SheetHeader>
-            <nav className="flex flex-col gap-1 px-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(buttonVariants({ variant: "ghost", className: "justify-start" }))}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
+            Menu ≡
+          </button>
+        </nav>
+      </header>
+
+      <div
+        id="menu"
+        ref={menuRef}
+        className="menu"
+        data-menu
+        data-open={open ? "true" : "false"}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+      >
+        <button type="button" className="menu-close label" onClick={() => setOpen(false)}>
+          Close ×
+        </button>
+        <ol>
+          {sections.map((section, i) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`} className="display" onClick={() => setOpen(false)}>
+                <span className="menu-index">{String(i + 1).padStart(3, "0")}</span>
+                {section.label}
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
-    </header>
+    </>
   );
 }

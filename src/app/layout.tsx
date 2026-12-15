@@ -1,28 +1,38 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import type { Metadata, Viewport } from "next";
+import { Archivo_Narrow, Space_Mono } from "next/font/google";
+import { content } from "@/content";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono" });
+const display = Archivo_Narrow({ subsets: ["latin"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  title: "Nabeel Sheikh — Web Developer Portfolio",
-  description:
-    "Freelance web developer building clean, responsive websites with WordPress, Shopify, and custom code.",
+  title: content.metaTitle,
+  description: content.metaDescription,
+  openGraph: {
+    type: "website",
+    title: content.metaTitle,
+    description: content.metaDescription,
+    siteName: content.name,
+  },
+  twitter: {
+    card: "summary",
+    title: content.metaTitle,
+    description: content.metaDescription,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050505",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={cn("scroll-smooth font-sans", geist.variable)}>
-      <body className="min-h-screen antialiased">
-        <Header />
-        <main>{children}</main>
-        <Footer />
-      </body>
+    <html lang="en" className={cn(mono.variable, display.variable)}>
+      <body>{children}</body>
     </html>
   );
 }

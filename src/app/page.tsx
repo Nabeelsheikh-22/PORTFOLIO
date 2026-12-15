@@ -1,4 +1,5 @@
 import { content } from "@/content";
+import { storyLength } from "@/sections";
 import Loader from "@/components/Loader";
 import Experience from "@/components/Experience";
 import Header from "@/components/Header";
@@ -15,7 +16,12 @@ export default function Home() {
       <Experience />
       <Header />
       <main className="story">
-        <div className="story-track" data-story-track aria-hidden="true" />
+        <div
+          className="story-track"
+          data-story-track
+          aria-hidden="true"
+          style={{ height: `${(storyLength + 1) * 100}vh` }}
+        />
         <Hero />
         <Work />
         <About />

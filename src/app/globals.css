@@ -567,7 +567,6 @@ html:not([data-mode="webgl"]) .site-header {
 
 html[data-mode="webgl"] .story-track {
   display: block;
-  height: 700vh;
 }
 
 html[data-mode="webgl"] .panel {

@@ -9,8 +9,8 @@ const { clamp, smoothstep, lerp } = THREE.MathUtils;
 const WARP_HALF = 0.015;
 // The actual cut happens in the middle of the spike, where the distortion is strongest.
 const CUT_HALF = 0.006;
-// How far before its boundary a portal starts rendering the next scene.
-const PORTAL_LEAD = 0.05;
+// Fraction of a section, before a portal boundary, during which the next scene renders into the portal.
+const PORTAL_LEAD = 0.25;
 
 // Flash colour and strength at the boundary entering each section.
 const FLASH: Partial<Record<SectionId, [THREE.Color, number]>> = {
@@ -154,7 +154,7 @@ export class SceneManager {
       b = index;
     } else if (next?.enter === "warp" && next.start - progress < WARP_HALF) {
       b = index + 1;
-    } else if (next?.enter === "portal" && next.start - progress < PORTAL_LEAD) {
+    } else if (next?.enter === "portal" && next.start - progress < (current.end - current.start) * PORTAL_LEAD) {
       b = index + 1;
       portal = true;
     }

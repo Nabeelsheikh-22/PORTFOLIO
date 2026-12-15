@@ -73,6 +73,45 @@ const projects: Project[] = [
     thumbs: [],
     caseStudy: null,
   },
+  {
+    id: "005",
+    title: "Creta System",
+    role: "",
+    description:
+      "A development studio building custom web apps, portals, CRMs and automations for businesses, alongside its own software products.",
+    stack: [],
+    url: "https://cretasystem.com/",
+    cover: null,
+    video: null,
+    thumbs: [],
+    caseStudy: null,
+  },
+  {
+    id: "006",
+    title: "Hoopoe",
+    role: "",
+    description:
+      "An AI-powered school platform combining administration, a parent and teacher app, and an assistant that answers questions from a school's own documents.",
+    stack: [],
+    url: "https://hoopoe.info/",
+    cover: null,
+    video: null,
+    thumbs: [],
+    caseStudy: null,
+  },
+  {
+    id: "007",
+    title: "Khan Engineering Enterprises",
+    role: "",
+    description:
+      "A Karachi-based engineering and construction firm that builds retail fuel outlets, from civil works to storage tanks and piping.",
+    stack: [],
+    url: "https://khanengineeringenterprises.com/",
+    cover: null,
+    video: null,
+    thumbs: [],
+    caseStudy: null,
+  },
 ];
 
 const email = "nabeel12sheikh@gmail.com";

@@ -273,8 +273,9 @@ export class WorkScene extends BaseScene {
     const { overlay, quality } = this.ctx;
     const count = this.projects.length;
 
-    // Phase A: one card at a time, holding still between flips.
-    const raw = clamp(local / CARDS_END, 0, 1) * (count - 1);
+    // Phase A: one card at a time, holding still between flips. Each card gets an equal share,
+    // so the first one also rests for a while after the warp that brings it in.
+    const raw = clamp((local / CARDS_END) * count - 0.5, 0, count - 1);
     const step = Math.floor(raw);
     const eased = quality.reducedMotion ? Math.round(raw) : step + smoothstep(raw - step, 0.3, 0.7);
     this.active = Math.round(eased);
